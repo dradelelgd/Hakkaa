@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.hakkaa.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.hakkaa.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1"
+    }
+    signingConfigs { hk { storeFile file('../hakkaa.jks'); storePassword 'hakkaa123'; keyAlias 'hakkaa'; keyPassword 'hakkaa123' } }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.hk } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

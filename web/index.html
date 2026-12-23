@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حكّاء</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🎧</span> حكّاء <small id="ver"></small></div>
+  <nav class="tabs">
+    <button data-tab="search" class="active">بحث</button>
+    <button data-tab="continue">بسمعه دلوقتي</button>
+    <button data-tab="library">مكتبتي</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-search" class="tab active">
+    <form id="searchForm" class="searchbar">
+      <input id="q" type="search" placeholder="اسم الكتاب أو الكاتب…" autocomplete="off">
+      <button type="submit">بحث</button>
+    </form>
+    <div class="sources">
+      <label><input type="checkbox" id="srcArchive" checked> أرشيف الإنترنت</label>
+      <label><input type="checkbox" id="srcYoutube" checked> يوتيوب</label>
+      <label class="hint"><input type="checkbox" id="ytSuffix" checked> زوّد «كتاب مسموع» لبحث يوتيوب</label>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="results" class="list"></div>
+  </section>
+
+  <section id="tab-continue" class="tab">
+    <div id="continueList" class="list"></div>
+  </section>
+
+  <section id="tab-library" class="tab">
+    <div id="libraryList" class="list"></div>
+  </section>
+
+  <!-- book details (chapters) -->
+  <section id="details" class="tab">
+    <button class="back" id="backBtn">→ رجوع</button>
+    <div id="detailsHead"></div>
+    <div id="tracks" class="list"></div>
+  </section>
+</main>
+
+<div id="ytBox" class="ytbox hidden"><div id="ytPlayer"></div></div>
+
+<footer id="player" class="player hidden">
+  <div class="ptitle"><b id="pTitle"></b><span id="pSub"></span></div>
+  <div class="seek">
+    <span id="tCur">0:00</span>
+    <input type="range" id="seekBar" min="0" max="1000" value="0">
+    <span id="tDur">0:00</span>
+  </div>
+  <div class="controls">
+    <button id="prevBtn" title="الفصل السابق">⏮</button>
+    <button id="back30" title="رجوع 30 ثانية">↺30</button>
+    <button id="playBtn" class="big">▶</button>
+    <button id="fwd30" title="قدّام 30 ثانية">30↻</button>
+    <button id="nextBtn" title="الفصل التالي">⏭</button>
+    <button id="speedBtn" title="سرعة التشغيل">1×</button>
+    <button id="ytToggle" class="hidden" title="إظهار/إخفاء الفيديو">🎬</button>
+  </div>
+</footer>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
